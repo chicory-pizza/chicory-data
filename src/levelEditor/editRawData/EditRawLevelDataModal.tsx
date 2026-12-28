@@ -1,7 +1,8 @@
-import {Button, Group, Modal, Textarea} from '@mantine/core';
+import {Button, Group, Modal, Stack, Textarea} from '@mantine/core';
 import {useState} from 'react';
 
 import ErrorBoundary from '../../common/ErrorBoundary';
+import MessageBox from '../../common/MessageBox';
 import {useCurrentCoordinatesNonNullable} from '../CurrentCoordinatesContext';
 import type {LevelType} from '../types/LevelType';
 import getLevelLabel from '../util/getLevelLabel';
@@ -20,6 +21,8 @@ export default function EditRawLevelDataModal(props: Props) {
 	const [currentCoordinates] = useCurrentCoordinatesNonNullable();
 	const [prevLevel, setPrevLevel] = useState(props.level);
 
+	const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
 	function getLatestDataText() {
 		return JSON.stringify(props.level, null, 2);
 	}
@@ -34,13 +37,15 @@ export default function EditRawLevelDataModal(props: Props) {
 	function onFormSubmit(ev: React.SyntheticEvent<HTMLFormElement>) {
 		ev.preventDefault();
 
+		setErrorMessage(null);
+
 		let level;
 		try {
 			// todo validate using Zod
 			level = JSON.parse(draftText) as LevelType;
-		} catch (ex) {
-			console.error(ex);
-			alert('The level_data JSON is invalid.');
+		} catch (error) {
+			console.error(error);
+			setErrorMessage('The level_data JSON is invalid.');
 			return;
 		}
 
@@ -67,24 +72,30 @@ export default function EditRawLevelDataModal(props: Props) {
 		>
 			<ErrorBoundary>
 				<form action="#" onSubmit={onFormSubmit}>
-					<Textarea
-						classNames={{input: styles.textarea}}
-						data-autofocus
-						data-testid="editrawleveldatamodal-textarea"
-						onChange={(ev) => {
-							setDraftText(ev.currentTarget.value);
-						}}
-						required
-						resize="both"
-						spellCheck={false}
-						value={draftText}
-					/>
+					<Stack>
+						<Textarea
+							classNames={{input: styles.textarea}}
+							data-autofocus
+							data-testid="editrawleveldatamodal-textarea"
+							onChange={(ev) => {
+								setDraftText(ev.currentTarget.value);
+							}}
+							required
+							resize="both"
+							spellCheck={false}
+							value={draftText}
+						/>
 
-					<Group justify="flex-end" mt="md">
-						<Button data-testid="editrawleveldatamodal-submit" type="submit">
-							Save
-						</Button>
-					</Group>
+						<Group justify="flex-end">
+							<Button data-testid="editrawleveldatamodal-submit" type="submit">
+								Save
+							</Button>
+						</Group>
+
+						{errorMessage != null ? (
+							<MessageBox message={errorMessage} type="ERROR" />
+						) : null}
+					</Stack>
 				</form>
 			</ErrorBoundary>
 		</Modal>
