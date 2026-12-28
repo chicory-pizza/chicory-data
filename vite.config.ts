@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 
+import {randomBytes} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -11,6 +12,8 @@ import {defineConfig, loadEnv} from 'vite';
 // https://vitejs.dev/config/
 export default defineConfig(({mode}) => {
 	const env = loadEnv(mode, process.cwd(), '');
+	const cspNonce =
+		mode !== 'production' ? randomBytes(16).toString('hex') : undefined;
 
 	return {
 		plugins: [
@@ -25,8 +28,11 @@ export default defineConfig(({mode}) => {
 			assetsInlineLimit: 0,
 			chunkSizeWarningLimit: 3000, // level_data is really big
 		},
+		html: {
+			cspNonce,
+		},
 		server: {
-			headers: getServerHeaders(mode, env),
+			headers: getServerHeaders({env, cspNonce}),
 			https:
 				env.SSL_KEY_FILE != null && env.SSL_CRT_FILE != null
 					? {
@@ -61,7 +67,13 @@ export default defineConfig(({mode}) => {
 	};
 });
 
-function getServerHeaders(mode: string, env: Record<string, string>) {
+function getServerHeaders({
+	env,
+	cspNonce,
+}: {
+	env: Record<string, string>;
+	cspNonce: string | undefined;
+}) {
 	const inGameScreenshotHost = env.VITE_IN_GAME_SCREENSHOT_URL_PREFIX;
 	const sprite = env.VITE_SPRITES_URL_PREFIX;
 
@@ -80,11 +92,10 @@ function getServerHeaders(mode: string, env: Record<string, string>) {
 		'Content-Security-Policy': [
 			"default-src 'self'",
 
-			// unsafe-inline: For Vite dev server
 			[
 				'script-src',
 				"'self'",
-				mode !== 'production' ? "'unsafe-inline'" : '',
+				cspNonce != null ? `'nonce-${cspNonce}'` : '',
 			].join(' '),
 
 			[
@@ -102,18 +113,22 @@ function getServerHeaders(mode: string, env: Record<string, string>) {
 						) + ':3000'
 					: '',
 			].join(' '),
+			[
+				'style-src',
+				"'self'",
+				// cspNonce != null ? `'nonce-${cspNonce}'` : '',
 
-			// unsafe-inline:
-			//   - For Vite dev server
-			//   - For react-select (https://github.com/JedWatson/react-select/issues/2030)
-			"style-src 'self' 'unsafe-inline'",
+				// For react-select https://github.com/JedWatson/react-select/issues/2030
+				// For react-use
+				"'unsafe-inline'",
+			].join(' '),
 
-			// data: Inline images
-			// blob: Read images to canvas for terrain editor
 			[
 				'img-src',
 				"'self'",
+				// data: Inline images
 				'data:',
+				// blob: Read images to canvas for terrain editor
 				'blob:',
 				inGameScreenshotHost ?? '',
 				sprite ?? '',
