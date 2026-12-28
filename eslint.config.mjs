@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import eslintReact from '@eslint-react/eslint-plugin';
+import tanstackRouter from '@tanstack/eslint-plugin-router';
 import vitest from '@vitest/eslint-plugin';
 import {defineConfig} from 'eslint/config';
 import {importX} from 'eslint-plugin-import-x';
@@ -29,6 +30,7 @@ export default defineConfig(
 	// 	],
 	// }),
 	jsxA11yX.configs.strict,
+	tanstackRouter.configs['flat/react-recommended-type-checked'],
 	{
 		rules: {
 			'no-var': 'error',
