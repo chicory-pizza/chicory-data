@@ -19,7 +19,7 @@ export default function getWorldMapGeoPreviewCache(geo: string): string {
 	canvas.width = GEO_WIDTH * dpr;
 	canvas.height = GEO_HEIGHT * dpr;
 
-	const ctx = getCanvasRenderingContext(canvas, false);
+	const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 	drawGeoToCanvas({
 		canvas,
 		colors: EDITOR_UI_PIXEL_COLORS,

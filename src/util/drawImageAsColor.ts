@@ -23,7 +23,10 @@ export default function drawImageAsColor(
 ): void {
 	if (tempCtx == null) {
 		const tempCanvas = new OffscreenCanvas(width, height);
-		tempCtx = getCanvasRenderingContext(tempCanvas, true);
+		tempCtx = getCanvasRenderingContext(tempCanvas, {
+			alpha: true,
+			willReadFrequently: true,
+		});
 	}
 
 	tempCtx.canvas.width = width;

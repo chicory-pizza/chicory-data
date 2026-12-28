@@ -44,7 +44,7 @@ export default function GeoPreview(props: Props) {
 			return;
 		}
 
-		const ctx = getCanvasRenderingContext(canvas, false);
+		const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 
 		drawGeoToCanvas({
 			canvas,

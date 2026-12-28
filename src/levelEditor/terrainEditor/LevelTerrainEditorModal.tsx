@@ -116,7 +116,10 @@ export default function LevelTerrainEditorModal(props: Props) {
 				const colorToBytes = generateColorsToGameBytes();
 
 				const canvas = prepareCanvas();
-				const ctx = getCanvasRenderingContext(canvas, false);
+				const ctx = getCanvasRenderingContext(canvas, {
+					alpha: false,
+					willReadFrequently: true,
+				});
 				ctx.clearRect(0, 0, canvas.width, canvas.height);
 				ctx.drawImage(img, 0, 0);
 
@@ -178,7 +181,7 @@ export default function LevelTerrainEditorModal(props: Props) {
 		const decodedGeo = decodeGeoString(props.level.geo);
 
 		const canvas = prepareCanvas();
-		const ctx = getCanvasRenderingContext(canvas, false);
+		const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 		drawGeoToCanvas({
 			canvas,
 			colors: EXPORT_TERRAIN_PIXEL_COLORS,

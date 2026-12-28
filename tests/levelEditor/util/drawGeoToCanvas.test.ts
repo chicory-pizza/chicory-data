@@ -13,13 +13,13 @@ import getCanvasRenderingContext from '../../../src/util/getCanvasRenderingConte
 
 expect.extend({toMatchImageSnapshot});
 
-test('expression', () => {
+test('draws geo', () => {
 	const canvas = document.createElement('canvas');
 	canvas.width = GEO_WIDTH;
 	canvas.height = GEO_HEIGHT;
 
 	// eslint-disable-next-line testing-library/render-result-naming-convention
-	const ctx = getCanvasRenderingContext(canvas, false);
+	const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 	drawGeoToCanvas({
 		canvas,
 		colors: EXPORT_TERRAIN_PIXEL_COLORS,

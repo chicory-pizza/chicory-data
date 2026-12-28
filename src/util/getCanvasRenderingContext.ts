@@ -1,22 +1,20 @@
 function getCanvasRenderingContext(
 	canvas: HTMLCanvasElement,
-	alpha: boolean,
+	options?: CanvasRenderingContext2DSettings,
 ): CanvasRenderingContext2D;
 
 function getCanvasRenderingContext(
 	canvas: OffscreenCanvas,
-	alpha: boolean,
+	options?: CanvasRenderingContext2DSettings,
 ): OffscreenCanvasRenderingContext2D;
 
 function getCanvasRenderingContext<
 	T extends HTMLCanvasElement | OffscreenCanvas,
 >(
 	canvas: T,
-	alpha: boolean,
+	options?: CanvasRenderingContext2DSettings,
 ): CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D {
-	const ctx = canvas.getContext('2d', {
-		alpha,
-	});
+	const ctx = canvas.getContext('2d', options);
 
 	if (!ctx) {
 		throw new Error('Canvas rendering context is missing');

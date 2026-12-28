@@ -119,7 +119,7 @@ export default function drawDogToCanvas(
 		(-CLOTHES_ORIGIN_Y + options.clothesAnimationTranslateY * DOG_RES_SCALE);
 
 	// Start drawing!
-	const ctx = getCanvasRenderingContext(canvas, true);
+	const ctx = getCanvasRenderingContext(canvas, {alpha: true});
 	ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 	if (options.backgroundFillColor != null) {
