@@ -69,8 +69,7 @@ function getServerHeaders(mode: string, env: Record<string, string>) {
 	return {
 		'X-Powered-By': 'Picnic',
 		'X-Content-Type-Options': 'nosniff',
-		'X-XSS-Protection': '0',
-		'X-Frame-Options': 'DENY',
+		'X-Frame-Options': 'deny',
 		// 'Strict-Transport-Security': 'max-age=31536000', // irrelevant during dev
 		'Cross-Origin-Embedder-Policy': 'require-corp',
 		'Cross-Origin-Opener-Policy': 'same-origin',
