@@ -21,7 +21,6 @@ test('draws geo', () => {
 	// eslint-disable-next-line testing-library/render-result-naming-convention
 	const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 	drawGeoToCanvas({
-		canvas,
 		colors: EXPORT_TERRAIN_PIXEL_COLORS,
 		ctx,
 		geo: new Uint8Array([

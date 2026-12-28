@@ -183,7 +183,6 @@ export default function LevelTerrainEditorModal(props: Props) {
 		const canvas = prepareCanvas();
 		const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 		drawGeoToCanvas({
-			canvas,
 			colors: EXPORT_TERRAIN_PIXEL_COLORS,
 			ctx,
 			geo: decodedGeo,
@@ -195,6 +194,7 @@ export default function LevelTerrainEditorModal(props: Props) {
 		try {
 			blob = await canvas.convertToBlob();
 		} catch (error) {
+			console.error(error);
 			alert('There was a problem saving the level terrain image.');
 			return;
 		}

@@ -21,7 +21,6 @@ export default function getWorldMapGeoPreviewCache(geo: string): string {
 
 	const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 	drawGeoToCanvas({
-		canvas,
 		colors: EDITOR_UI_PIXEL_COLORS,
 		ctx,
 		geo: decodedGeo,

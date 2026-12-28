@@ -1,14 +1,12 @@
 import {GEO_WIDTH} from '../GeoConstants';
 
 export default function drawGeoToCanvas({
-	canvas,
 	colors,
 	ctx,
 	geo,
 	scale,
 	geoPaintBuffer,
 }: {
-	canvas: HTMLCanvasElement | OffscreenCanvas;
 	colors: Map<number, string>;
 	ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 	geo: Uint8Array;
@@ -18,7 +16,7 @@ export default function drawGeoToCanvas({
 	ctx.scale(scale, scale);
 
 	ctx.fillStyle = '#fff';
-	ctx.fillRect(0, 0, canvas.width, canvas.height);
+	ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
 	// pixels
 	geo.forEach((pixel, index) => {

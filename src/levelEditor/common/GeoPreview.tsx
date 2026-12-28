@@ -47,7 +47,6 @@ export default function GeoPreview(props: Props) {
 		const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 
 		drawGeoToCanvas({
-			canvas,
 			colors: props.colors,
 			ctx,
 			geo: decodedGeo,
