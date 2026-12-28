@@ -30,9 +30,9 @@
   },
   "dependencies": {
     "@dr.pogodin/react-helmet": "3.3.2",
-    "@mantine/core": "9.7.4",
-    "@mantine/hooks": "9.7.4",
-    "@mantine/modals": "9.7.4",
+    "@mantine/core": "9.9.2",
+    "@mantine/hooks": "9.9.2",
+    "@mantine/modals": "9.9.2",
     "@phosphor-icons/react": "2.1.10",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-router-devtools": "1.167.7",

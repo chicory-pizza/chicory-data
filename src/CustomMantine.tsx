@@ -63,7 +63,6 @@ const theme = createTheme({
 			},
 		},
 	},
-	cursorType: 'pointer',
 	fontFamily:
 		"Domigorgon, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
 	fontSmoothing: false,
