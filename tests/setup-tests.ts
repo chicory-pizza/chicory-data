@@ -40,21 +40,12 @@ if (!window.IntersectionObserver) {
 		scrollMargin = '0px 0px 0px 0px';
 		thresholds = [0];
 
-		disconnect() {
-			return null;
-		}
-
-		observe() {
-			return null;
-		}
-
+		disconnect = vi.fn();
+		observe = vi.fn();
 		takeRecords() {
 			return [];
 		}
-
-		unobserve() {
-			return null;
-		}
+		unobserve = vi.fn();
 	};
 }
 
@@ -66,6 +57,55 @@ if (!document.fonts) {
 			removeEventListener: vi.fn(),
 		},
 	});
+}
+
+if (!window.OffscreenCanvas) {
+	// @ts-expect-error polyfill until jsdom has it
+	window.OffscreenCanvas = class OffscreenCanvas {
+		#canvas = document.createElement('canvas');
+		width = 0;
+		height = 0;
+
+		constructor(width: number, height: number) {
+			this.#canvas.width = width;
+			this.#canvas.height = height;
+
+			return this;
+		}
+
+		convertToBlob(options?: ImageEncodeOptions): Promise<Blob> {
+			return new Promise((resolve, reject) => {
+				this.#canvas.toBlob(
+					(blob) => {
+						if (blob) {
+							resolve(blob);
+						} else {
+							reject(new Error('Cannot create blob'));
+						}
+					},
+					options?.type,
+					options?.quality,
+				);
+			});
+		}
+
+		getContext(contextId: OffscreenRenderingContextId, options?: unknown) {
+			if (contextId !== '2d') {
+				throw new Error(`${contextId} not implemented in tests`);
+			}
+
+			return this.#canvas.getContext('2d', options);
+		}
+
+		// window.createImageBitmap() is not implemented in jsdom
+		transferToImageBitmap = vi.fn();
+
+		oncontextlost = vi.fn();
+		oncontextrestored = vi.fn();
+		addEventListener = vi.fn();
+		removeEventListener = vi.fn();
+		dispatchEvent = vi.fn();
+	};
 }
 
 configureTestingLibrary({reactStrictMode: true});

@@ -25,12 +25,8 @@ import {useWorldDataNonNullable} from '../WorldDataContext';
 
 import styles from './LevelTerrainEditorModal.module.css';
 
-function prepareCanvas(): HTMLCanvasElement {
-	const canvas = document.createElement('canvas');
-	canvas.width = GEO_WIDTH;
-	canvas.height = GEO_HEIGHT;
-
-	return canvas;
+function prepareCanvas() {
+	return new OffscreenCanvas(GEO_WIDTH, GEO_HEIGHT);
 }
 
 function generateColorsToGameBytes() {
@@ -178,7 +174,7 @@ export default function LevelTerrainEditorModal(props: Props) {
 		img.src = URL.createObjectURL(blob);
 	}
 
-	function saveFile() {
+	async function saveFile() {
 		const decodedGeo = decodeGeoString(props.level.geo);
 
 		const canvas = prepareCanvas();
@@ -192,24 +188,24 @@ export default function LevelTerrainEditorModal(props: Props) {
 			geoPaintBuffer: null,
 		});
 
-		canvas.toBlob((blob) => {
-			if (blob == null) {
-				alert('There was a problem saving the level terrain image.');
-				return;
-			}
+		let blob: Blob;
+		try {
+			blob = await canvas.convertToBlob();
+		} catch (error) {
+			alert('There was a problem saving the level terrain image.');
+			return;
+		}
 
-			fileSave(blob, {
-				fileName: `Level Geometry (${[currentCoordinates[0], currentCoordinates[1], currentCoordinates[2]].join('_')})`,
-				extensions: ['.png'],
-				description: 'PNG image',
-			}).catch((ex) => {
-				const isAborted =
-					ex instanceof DOMException && ex.name === 'AbortError';
-				if (!isAborted) {
-					console.error(ex);
-					alert('There was a problem saving the level terrain image.');
-				}
-			});
+		fileSave(blob, {
+			fileName: `Level Geometry (${[currentCoordinates[0], currentCoordinates[1], currentCoordinates[2]].join('_')})`,
+			extensions: ['.png'],
+			description: 'PNG image',
+		}).catch((ex) => {
+			const isAborted = ex instanceof DOMException && ex.name === 'AbortError';
+			if (!isAborted) {
+				console.error(ex);
+				alert('There was a problem saving the level terrain image.');
+			}
 		});
 	}
 

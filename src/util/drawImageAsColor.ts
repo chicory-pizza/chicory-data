@@ -5,7 +5,7 @@ import getCanvasRenderingContext from './getCanvasRenderingContext';
 const DEFAULT_BLACK = '#000000';
 const outlineImageCache: Record<string, ImageData> = {};
 
-let tempCtx: CanvasRenderingContext2D | undefined;
+let tempCtx: OffscreenCanvasRenderingContext2D | undefined;
 
 export default function drawImageAsColor(
 	ctx: CanvasRenderingContext2D,
@@ -22,7 +22,7 @@ export default function drawImageAsColor(
 	height: number,
 ): void {
 	if (tempCtx == null) {
-		const tempCanvas = document.createElement('canvas');
+		const tempCanvas = new OffscreenCanvas(width, height);
 		tempCtx = getCanvasRenderingContext(tempCanvas, true);
 	}
 

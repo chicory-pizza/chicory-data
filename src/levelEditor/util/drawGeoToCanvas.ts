@@ -8,9 +8,9 @@ export default function drawGeoToCanvas({
 	scale,
 	geoPaintBuffer,
 }: {
-	canvas: HTMLCanvasElement;
+	canvas: HTMLCanvasElement | OffscreenCanvas;
 	colors: Map<number, string>;
-	ctx: CanvasRenderingContext2D;
+	ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 	geo: Uint8Array;
 	scale: number;
 	geoPaintBuffer: ReadonlyArray<number> | null;
