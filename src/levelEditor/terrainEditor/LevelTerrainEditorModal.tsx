@@ -1,4 +1,4 @@
-import {Button, Modal} from '@mantine/core';
+import {Button, Group, Modal, Stack} from '@mantine/core';
 import {fileOpen, fileSave} from 'browser-fs-access';
 import {deflate} from 'pako';
 import {useState} from 'react';
@@ -22,8 +22,6 @@ import type {LevelType} from '../types/LevelType';
 import decodeGeoString from '../util/decodeGeoString';
 import drawGeoToCanvas from '../util/drawGeoToCanvas';
 import {useWorldDataNonNullable} from '../WorldDataContext';
-
-import styles from './LevelTerrainEditorModal.module.css';
 
 function prepareCanvas() {
 	return new OffscreenCanvas(GEO_WIDTH, GEO_HEIGHT);
@@ -178,14 +176,14 @@ export default function LevelTerrainEditorModal(props: Props) {
 	}
 
 	async function saveFile() {
-		const decodedGeo = decodeGeoString(props.level.geo);
+		setErrorMessage(null);
 
 		const canvas = prepareCanvas();
 		const ctx = getCanvasRenderingContext(canvas, {alpha: false});
 		drawGeoToCanvas({
 			colors: EXPORT_TERRAIN_PIXEL_COLORS,
 			ctx,
-			geo: decodedGeo,
+			geo: decodeGeoString(props.level.geo),
 			scale: 1,
 			geoPaintBuffer: null,
 		});
@@ -195,21 +193,24 @@ export default function LevelTerrainEditorModal(props: Props) {
 			blob = await canvas.convertToBlob();
 		} catch (error) {
 			console.error(error);
-			alert('There was a problem saving the level terrain image.');
+			setErrorMessage('There was a problem saving the level terrain image.');
 			return;
 		}
 
-		fileSave(blob, {
-			fileName: `Level Geometry (${[currentCoordinates[0], currentCoordinates[1], currentCoordinates[2]].join('_')})`,
-			extensions: ['.png'],
-			description: 'PNG image',
-		}).catch((ex) => {
-			const isAborted = ex instanceof DOMException && ex.name === 'AbortError';
+		try {
+			await fileSave(blob, {
+				fileName: `Level Geometry (${[currentCoordinates[0], currentCoordinates[1], currentCoordinates[2]].join('_')})`,
+				extensions: ['.png'],
+				description: 'PNG image',
+			});
+		} catch (error) {
+			const isAborted =
+				error instanceof DOMException && error.name === 'AbortError';
 			if (!isAborted) {
-				console.error(ex);
-				alert('There was a problem saving the level terrain image.');
+				console.error(error);
+				setErrorMessage('There was a problem saving the level terrain image.');
 			}
-		});
+		}
 	}
 
 	return (
@@ -220,57 +221,51 @@ export default function LevelTerrainEditorModal(props: Props) {
 			title="Edit level terrain"
 		>
 			<ErrorBoundary>
-				<div className={styles.content}>
-					<div>
-						<p className={styles.explanation}>
-							Save this current terrain and use your image editor:
-						</p>
+				<Stack>
+					{errorMessage != null ? (
+						<MessageBox message={errorMessage} type="ERROR" />
+					) : null}
 
-						<div className={styles.geoPreview}>
-							<GeoPreview
-								colors={EXPORT_TERRAIN_PIXEL_COLORS}
-								geoPaintBuffer={null}
-								level={props.level}
-								mapMouseMoveCoordinates={null}
-								scale={1}
-								useDevicePixelRatio={false}
-							/>
+					<Group align="flex-start">
+						<Stack gap="xs">
+							<p>Save this current terrain and use your image editor:</p>
 
-							<Button
-								className={styles.geoPreviewSaveButton}
-								onClick={saveFile}
-								variant="default"
-							>
-								Save
-							</Button>
-						</div>
+							<Group gap="xs">
+								<GeoPreview
+									colors={EXPORT_TERRAIN_PIXEL_COLORS}
+									geoPaintBuffer={null}
+									level={props.level}
+									mapMouseMoveCoordinates={null}
+									scale={1}
+									useDevicePixelRatio={false}
+								/>
 
-						<p className={styles.explanation}>
-							Or to start from scratch, create a {GEO_WIDTH}×{GEO_HEIGHT}{' '}
-							resolution PNG image.
-						</p>
+								<Button onClick={saveFile} variant="default">
+									Save
+								</Button>
+							</Group>
 
-						<p className={styles.explanation}>Use these colors for terrain:</p>
+							<p>
+								Or to start from scratch, create a {GEO_WIDTH}×{GEO_HEIGHT}{' '}
+								resolution PNG image.
+							</p>
 
-						<ColorGrid palettes={palettes} />
-					</div>
+							<p>Use these colors for terrain:</p>
 
-					<div className={styles.contentRight}>
-						<p className={styles.explanation}>Then load your image:</p>
+							<ColorGrid palettes={palettes} />
+						</Stack>
 
-						<div className={styles.fileInput}>
-							<Button onClick={openFile} variant="default">
-								Load image
-							</Button>
-						</div>
+						<Stack gap="xs">
+							<p>Then load your image:</p>
 
-						{errorMessage != null ? (
-							<div className={styles.errorMessage}>
-								<MessageBox message={errorMessage} type="ERROR" />
+							<div>
+								<Button onClick={openFile} variant="default">
+									Load image
+								</Button>
 							</div>
-						) : null}
-					</div>
-				</div>
+						</Stack>
+					</Group>
+				</Stack>
 			</ErrorBoundary>
 		</Modal>
 	);
