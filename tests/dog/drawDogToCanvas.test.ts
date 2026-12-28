@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import {loadImage} from 'canvas';
+import {loadImage} from '@napi-rs/canvas';
 import {toMatchImageSnapshot} from 'jest-image-snapshot';
 import {expect, test} from 'vitest';
 

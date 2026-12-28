@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import {loadImage} from 'canvas';
+import {loadImage} from '@napi-rs/canvas';
 
 import drawDogToCanvas, {SIZE} from '../../../src/dog/drawDogToCanvas';
 import type {ChosenHat} from '../../../src/dog/drawDogToCanvas';
