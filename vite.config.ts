@@ -41,7 +41,7 @@ export default defineConfig(({mode}) => {
 			port: 3000,
 
 			// https://mattjennings.io/blog/how-to-enable-hmr-for-sveltekit-on-gitpod
-			hmr: process.env.GITPOD_WORKSPACE_URL
+			ws: process.env.GITPOD_WORKSPACE_URL
 				? {
 						// removes the protocol and replaces it with the port we're connecting to
 						host: process.env.GITPOD_WORKSPACE_URL.replace('https://', '3000-'),

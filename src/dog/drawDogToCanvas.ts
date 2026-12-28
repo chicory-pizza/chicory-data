@@ -86,7 +86,7 @@ export default function drawDogToCanvas(
 	)?.hatLayer2;
 
 	let hatOrClothesLayer2 = gotAnyHatWithLayer2 || images.clothesLayer2;
-	const clothesCollar: number | null = gotAnyHatWithLayer2
+	const clothesCollar = gotAnyHatWithLayer2
 		? null
 		: (options.clothesInfo.collar ?? null);
 

@@ -54,7 +54,7 @@ export default function SidebarEditableProperties(props: Props) {
 
 	return (
 		<div className={styles.root}>
-			{propertyKeys.map((propertyKey: string) => {
+			{propertyKeys.map((propertyKey) => {
 				let input;
 				let help: string | null = null;
 

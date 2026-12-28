@@ -16,7 +16,7 @@ export default function useLoadMultipleImages(
 		const newLoadedSrcs: {
 			[key: string]: string | null;
 		} = {};
-		Object.keys(currentSrcs).forEach((key: string) => {
+		Object.keys(currentSrcs).forEach((key) => {
 			const src = currentSrcs[key];
 			if (src == null) {
 				newLoadedSrcs[key] = null;
