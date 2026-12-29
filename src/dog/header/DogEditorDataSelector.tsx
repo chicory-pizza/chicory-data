@@ -70,7 +70,9 @@ export default function LevelEditorDataSelector(props: Props) {
 					: undefined,
 		};
 
-		const blob = new Blob([JSON.stringify(data, null, '\t')]);
+		const blob = new Blob([JSON.stringify(data, null, '\t')], {
+			type: 'application/json',
+		});
 
 		const handle = await fileSave(
 			blob,

@@ -1,5 +1,5 @@
 import {modals} from '@mantine/modals';
-import {fileSave} from 'browser-fs-access';
+import {fileSave, supported} from 'browser-fs-access';
 import {useState} from 'react';
 
 import CommonDataSelector from '../../common/CommonDataSelector';
@@ -39,7 +39,11 @@ export default function LevelEditorDataSelector() {
 	}
 
 	async function onFileSave(existingHandle?: FileSystemFileHandle | null) {
-		const blob = new Blob([JSON.stringify(worldData)]);
+		const blob = new Blob([JSON.stringify(worldData)], {
+			// Need to set the type for Firefox so it doesn't append `.dms` to file name
+			// This should be `text/plain` but Safari appends `.txt` instead -_-
+			type: !supported ? 'application/octet-stream' : undefined,
+		});
 
 		const handle = await fileSave(
 			blob,
