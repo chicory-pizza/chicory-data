@@ -1,4 +1,4 @@
-import {Button, Group, Modal} from '@mantine/core';
+import {Button, Group, Modal, Stack} from '@mantine/core';
 import {useState} from 'react';
 
 import ErrorBoundary from '../../common/ErrorBoundary';
@@ -11,8 +11,6 @@ import convertNullableCoordinatesToNonNull from '../util/convertNullableCoordina
 import getLevelLabel from '../util/getLevelLabel';
 import isSameCoordinates from '../util/isSameCoordinates';
 import {useWorldDataNonNullable} from '../WorldDataContext';
-
-import styles from './DuplicateLevelModal.module.css';
 
 type Props = Readonly<{
 	isOpen: boolean;
@@ -56,7 +54,7 @@ export default function DuplicateLevelModal(props: Props) {
 		const newCoordinates =
 			convertNullableCoordinatesToNonNull(draftCoordinates);
 		if (newCoordinates == null) {
-			setErrorMessage('Please enter the coordinates');
+			setErrorMessage('Please enter the coordinates.');
 			return;
 		}
 
@@ -66,7 +64,7 @@ export default function DuplicateLevelModal(props: Props) {
 			newCoordinates[2] === currentCoordinates[2]
 		) {
 			setErrorMessage(
-				"Silly wielder, there's no reason to duplicate the level to the same coordinates",
+				"Silly wielder, there's no reason to duplicate the level to the same coordinates.",
 			);
 			return;
 		}
@@ -91,47 +89,39 @@ export default function DuplicateLevelModal(props: Props) {
 			}
 		>
 			<ErrorBoundary>
-				<p className={styles.explanation}>
-					Enter the new coordinates to copy to:
-				</p>
+				<Stack>
+					<p>Enter the new coordinates to copy to:</p>
 
-				<form action="#" onSubmit={onFormSubmit}>
-					<div>
-						<LevelLayerNumberInputs
-							coordinates={draftCoordinates}
-							onNewCoordinatesSet={(newCoordinates) => {
-								setDraftCoordinates(newCoordinates);
-								setErrorMessage(null);
-							}}
-							testIdPrefix="duplicatelevelmodal-"
-						/>
-					</div>
+					<form action="#" onSubmit={onFormSubmit}>
+						<div>
+							<LevelLayerNumberInputs
+								coordinates={draftCoordinates}
+								onNewCoordinatesSet={(newCoordinates) => {
+									setDraftCoordinates(newCoordinates);
+									setErrorMessage(null);
+								}}
+								testIdPrefix="duplicatelevelmodal-"
+							/>
+						</div>
 
-					<Group justify="flex-end" mt="md">
-						<Button
-							className={styles.button}
-							data-testid="duplicatelevelmodal-submit"
-							type="submit"
-						>
-							Duplicate
-						</Button>
-					</Group>
-				</form>
+						<Group justify="flex-end" mt="md">
+							<Button data-testid="duplicatelevelmodal-submit" type="submit">
+								Duplicate
+							</Button>
+						</Group>
+					</form>
 
-				{goingToOverwriteExisting ? (
-					<div className={styles.overwriteExistingMessage}>
+					{goingToOverwriteExisting ? (
 						<MessageBox
-							message="You are about to overwrite an existing level"
+							message="You are about to overwrite an existing level."
 							type="INFO"
 						/>
-					</div>
-				) : null}
+					) : null}
 
-				{errorMessage != null ? (
-					<div className={styles.errorMessage}>
+					{errorMessage != null ? (
 						<MessageBox message={errorMessage} type="ERROR" />
-					</div>
-				) : null}
+					) : null}
+				</Stack>
 			</ErrorBoundary>
 		</Modal>
 	);
