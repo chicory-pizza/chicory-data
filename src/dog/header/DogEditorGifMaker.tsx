@@ -4,6 +4,7 @@ import GIF from 'gif.js';
 import {useRef, useState} from 'react';
 
 import ErrorBoundary from '../../common/ErrorBoundary';
+import {sameOrigin} from '../../util/trustedTypes';
 import {useDogEditorContext} from '../DogEditorContext';
 import {SIZE} from '../drawDogToCanvas';
 import convertDogEditorStateToDogPreview from '../editor/convertDogEditorStateToDogPreview';
@@ -29,10 +30,10 @@ export default function DogEditorGifMaker() {
 		gifRef.current = new GIF({
 			quality: 10,
 			workers: 2,
-			workerScript: new URL(
-				'gif.js/dist/gif.worker.js',
-				import.meta.url,
-			).toString(),
+			// @ts-expect-error Supported browsers will return TrustedScriptURL
+			workerScript: sameOrigin.createScriptURL(
+				new URL('gif.js/dist/gif.worker.js', import.meta.url).toString(),
+			),
 		});
 
 		setAnimationIndex(0);

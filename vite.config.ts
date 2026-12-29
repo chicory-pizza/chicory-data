@@ -137,6 +137,8 @@ function getServerHeaders({
 			process.env.GITPOD_WORKSPACE_URL ? '' : "frame-ancestors 'none'",
 			"base-uri 'none'",
 			"object-src 'none'",
+
+			"require-trusted-types-for 'script'",
 		].join(';'),
 	};
 }

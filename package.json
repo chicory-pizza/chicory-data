@@ -36,6 +36,7 @@
     "@phosphor-icons/react": "2.1.10",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-router-devtools": "1.167.7",
+    "@types/trusted-types": "2.0.7",
     "browser-fs-access": "0.40.0",
     "gif.js": "0.2.0",
     "history": "5.3.0",
