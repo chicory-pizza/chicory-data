@@ -5,6 +5,7 @@ import {useState} from 'react';
 import tinycolor from 'tinycolor2';
 import {z} from 'zod/mini';
 
+import CanvasTamperedAlert from '../../common/CanvasTamperedAlert';
 import ErrorBoundary from '../../common/ErrorBoundary';
 import MessageBox from '../../common/MessageBox';
 import ColorGrid from '../../palette/ColorGrid';
@@ -222,6 +223,8 @@ export default function LevelTerrainEditorModal(props: Props) {
 		>
 			<ErrorBoundary>
 				<Stack>
+					<CanvasTamperedAlert startCheck={props.isOpen} />
+
 					{errorMessage != null ? (
 						<MessageBox message={errorMessage} type="ERROR" />
 					) : null}
