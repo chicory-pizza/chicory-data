@@ -140,5 +140,9 @@ function getServerHeaders({
 
 			"require-trusted-types-for 'script'",
 		].join(';'),
+
+		// Enforce during dev for now
+		'Connection-Allowlist':
+			'(response-origin "https://github.com/*" "https://*.chicory.pizza/*" "https://docs.google.com/*");redirects=allow',
 	};
 }
