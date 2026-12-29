@@ -3,6 +3,6 @@
 	color: #000;
 }
 
-.highlight :global(.mantine-ActionIcon-root) {
+.highlight :global(.mantine-ActionIcon-root):not(:hover) {
 	color: unset;
 }

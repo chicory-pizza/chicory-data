@@ -2,6 +2,6 @@
 	background: var(--luncheon-purple);
 }
 
-.highlight :global(.mantine-ActionIcon-root) {
+.highlight :global(.mantine-ActionIcon-root):not(:hover) {
 	color: unset;
 }
